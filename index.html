@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullah Samejo — Creative & AI Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#09090B',
+                        obsidianCard: '#121216',
+                        obsidianElevated: '#1A1A20',
+                        goldLight: '#FDE68A',
+                        goldBright: '#FBBF24',
+                        gold: '#F59E0B',
+                        goldDeep: '#D97706',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Guaranteed Visible-By-Default High-Contrast Base */
+        html, body {
+            background-color: #09090B;
+            color: #FDE68A;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Executive Clamp Typography */
+        .hero-headline {
+            font-size: clamp(2.1rem, 4.2vw, 3.45rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+
+        .section-heading {
+            font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+        }
+
+        /* Subtle Two-Color Architectural Grid */
+        .obsidian-grid {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(245, 158, 11, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 158, 11, 0.07) 1px, transparent 1px);
+        }
+
+        /* High-Luminance Gold Foil Text */
+        .gold-foil {
+            background: linear-gradient(110deg, #F59E0B 0%, #FDE68A 35%, #FBBF24 65%, #FDE68A 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: foilFlow 4s linear infinite;
+        }
+
+        @keyframes foilFlow {
+            to { background-position: 200% center; }
+        }
+
+        /* Glowing Gold Border Beam */
+        .gold-beam-border {
+            position: relative;
+            border-radius: 1.5rem;
+            padding: 2px;
+            background: linear-gradient(135deg, #FDE68A, #FBBF24, #D97706, #FDE68A);
+            background-size: 300% 300%;
+            animation: beamRotate 6s ease infinite;
+            box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.95), 0 0 32px -10px rgba(251, 191, 36, 0.32);
+        }
+
+        @keyframes beamRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Safe Card Hover Elevation (Always 100% Visible) */
+        .studio-card {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .studio-card:hover {
+            transform: translateY(-4px);
+            border-color: #FBBF24;
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.95), 0 0 28px -8px rgba(251, 191, 36, 0.28);
+        }
+
+        /* Custom Gold Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FDE68A, #D97706);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased obsidian-grid selection:bg-goldBright selection:text-obsidian">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =================================================================== -->
+    <!-- 1. STICKY EXECUTIVE HEADER                                          -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-gold/35">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand Monogram + Name -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-goldDeep via-gold to-goldLight p-[1.5px] shadow-md shadow-goldDeep/30">
+                    <div class="w-full h-full rounded-[10px] bg-obsidian flex items-center justify-center">
+                        <span class="font-display font-extrabold text-base sm:text-lg gold-foil">AS</span>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-base sm:text-lg text-goldLight tracking-tight block leading-none">
+                        Abdullah <span class="gold-foil">Samejo</span>
+                    </span>
+                    <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-goldBright block mt-1">
+                        Creative & AI Studio
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold text-goldLight">
+                <a href="#services" class="hover:text-goldBright transition-colors">Services</a>
+                <a href="#digital-card" class="hover:text-goldBright transition-colors">Digital Card</a>
+                <a href="#bundles" class="hover:text-goldBright transition-colors">Bundles</a>
+                <a href="#results" class="hover:text-goldBright transition-colors">Case Studies</a>
+                <a href="#estimator" class="hover:text-goldBright transition-colors">Estimator</a>
+                <a href="#faq" class="hover:text-goldBright transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Action CTAs -->
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="toggleAIDrawer(true)" class="px-3.5 py-2 rounded-xl bg-obsidianCard hover:bg-obsidianElevated border border-gold/50 text-xs font-bold text-goldLight transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-robot text-goldBright"></i>
+                    <span class="hidden sm:inline">Ask Studio AI</span>
+                </button>
+                <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah%20Samejo!%20I%20want%20to%20start%20a%20project." target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-display font-extrabold text-xs hover:shadow-[0_0_24px_rgba(251,191,36,0.5)] transition-all flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>0311369730</span>
+                </a>
+                <button type="button" onclick="toggleMobileNav()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-obsidianCard border border-gold/50 text-goldLight">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-nav" class="hidden lg:hidden px-4 pb-4 pt-2 border-t border-gold/30 bg-obsidianCard space-y-2 text-xs font-semibold text-goldLight">
+            <a href="#services" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-lg hover:bg-obsidianElevated hover:text-goldBright">Services & Pricing</a>
+            <a href="#digital-card" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-lg hover:bg-obsidianElevated hover:text-goldBright">Smart Digital Card + AI Bot</a>
+            <a href="#bundles" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-lg hover:bg-obsidianElevated hover:text-goldBright">Combo Bundles (PKR 5K / 10K)</a>
+            <a href="#results" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-lg hover:bg-obsidianElevated hover:text-goldBright">Case Studies & Impact</a>
+            <a href="#estimator" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-lg hover:bg-obsidianElevated hover:text-goldBright">Live Cost Estimator</a>
+            <a href="#faq" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-lg hover:bg-obsidianElevated hover:text-goldBright">Studio FAQ & Contact</a>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO SECTION                                                     -->
+    <!-- =================================================================== -->
+    <section class="relative pt-12 pb-20 sm:pt-18 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Executive Copy (7 Cols) -->
+            <div class="lg:col-span-7 text-left">
+                <!-- Availability Badge -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidianCard border border-gold/55 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-goldLight mb-6">
+                    <span class="w-2 h-2 rounded-full bg-goldBright animate-ping"></span>
+                    <span>Abdullah Samejo • Creative & AI Studio</span>
+                </div>
+
+                <!-- Viral Executive Headline -->
+                <h1 class="hero-headline font-display font-extrabold text-goldLight mb-5">
+                    Transform Your Brand Into a <span class="gold-foil">High-Converting Digital Empire</span>
+                </h1>
+
+                <!-- Subheadline Highlighting Tools & Capabilities -->
+                <p class="text-sm sm:text-base text-goldLight/90 leading-relaxed max-w-2xl mb-6">
+                    Led by <strong class="text-goldBright">Abdullah Samejo</strong> — crafting executive logos, high-CTR YouTube thumbnails, pro-look websites, AI-powered smart digital cards, custom code, and persuasive 1,000-word literature at unbeatable PKR rates.
+                </p>
+
+                <!-- Full AI & Code Tool Badges -->
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <span class="px-3 py-1.5 rounded-lg bg-obsidianCard border border-gold/45 font-mono text-xs font-semibold text-goldLight"><i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-goldBright"></i>ChatGPT</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-obsidianCard border border-gold/45 font-mono text-xs font-semibold text-goldLight"><i class="fa-solid fa-gem mr-1.5 text-goldBright"></i>Gemini</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-obsidianCard border border-gold/45 font-mono text-xs font-semibold text-goldLight"><i class="fa-solid fa-heart mr-1.5 text-goldBright"></i>Lovable</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-obsidianCard border border-gold/45 font-mono text-xs font-semibold text-goldLight"><i class="fa-solid fa-palette mr-1.5 text-goldBright"></i>Canva</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-obsidianCard border border-gold/45 font-mono text-xs font-semibold text-goldLight"><i class="fa-brands fa-html5 mr-1.5 text-goldBright"></i>HTML</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-obsidianCard border border-gold/45 font-mono text-xs font-semibold text-goldLight"><i class="fa-brands fa-js mr-1.5 text-goldBright"></i>JavaScript</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-obsidianCard border border-gold/45 font-mono text-xs font-semibold text-goldLight"><i class="fa-brands fa-python mr-1.5 text-goldBright"></i>Python</span>
+                </div>
+
+                <!-- Dual CTAs -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+                    <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah%20Samejo!%20I%20want%20to%20start%20a%20project." target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-display font-extrabold text-sm hover:shadow-[0_0_30px_rgba(251,191,36,0.55)] transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Start Project on WhatsApp</span>
+                    </a>
+                    <a href="#services" class="px-7 py-3.5 rounded-2xl bg-obsidianCard hover:bg-obsidianElevated border border-gold/60 text-goldLight font-display font-bold text-sm transition-all flex items-center justify-center gap-2">
+                        <span>Explore PKR Packages</span>
+                        <i class="fa-solid fa-layer-group text-goldBright"></i>
+                    </a>
+                </div>
+
+                <!-- 4 Key Studio Metrics -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-obsidianCard border border-gold/40">
+                        <div class="font-display font-extrabold text-lg sm:text-xl text-goldBright">PKR 400</div>
+                        <div class="text-[11px] font-mono uppercase tracking-wider text-goldLight/85 mt-0.5">Starting Rate</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-obsidianCard border border-gold/40">
+                        <div class="font-display font-extrabold text-lg sm:text-xl text-goldBright">24h</div>
+                        <div class="text-[11px] font-mono uppercase tracking-wider text-goldLight/85 mt-0.5">Fast Delivery</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-obsidianCard border border-gold/40">
+                        <div class="font-display font-extrabold text-lg sm:text-xl text-goldBright">7+ Tools</div>
+                        <div class="text-[11px] font-mono uppercase tracking-wider text-goldLight/85 mt-0.5">AI & Code Stack</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-obsidianCard border border-gold/40">
+                        <div class="font-display font-extrabold text-lg sm:text-xl text-goldBright">100%</div>
+                        <div class="text-[11px] font-mono uppercase tracking-wider text-goldLight/85 mt-0.5">Source Rights</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Studio Showcase Card (5 Cols) -->
+            <div class="lg:col-span-5">
+                <div class="gold-beam-border">
+                    <div class="rounded-[1.4rem] bg-obsidianCard p-6 sm:p-7 space-y-5">
+                        <div class="flex items-center justify-between border-b border-gold/35 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-goldDeep via-gold to-goldLight p-[2px]">
+                                    <div class="w-full h-full rounded-[14px] bg-obsidian flex items-center justify-center">
+                                        <span class="font-display font-extrabold text-lg gold-foil">AS</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="font-display font-extrabold text-lg text-goldLight">Abdullah Samejo</div>
+                                    <div class="text-xs font-mono text-goldBright">AI & Creative Studio Director</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-obsidianElevated border border-gold/50 text-[10px] font-mono font-bold text-goldLight">
+                                AFRO-LUXE
+                            </span>
+                        </div>
+
+                        <!-- Quick Rate Matrix inside Hero Showcase Card -->
+                        <div class="space-y-2.5 text-xs">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-gold/35">
+                                <span class="text-goldLight font-medium"><i class="fa-solid fa-play mr-2 text-goldBright"></i>Viral Thumbnails</span>
+                                <span class="font-mono font-extrabold text-goldBright">PKR 400</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-gold/35">
+                                <span class="text-goldLight font-medium"><i class="fa-solid fa-crown mr-2 text-goldBright"></i>Pro Logos & Flyers</span>
+                                <span class="font-mono font-extrabold text-goldBright">PKR 500</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-gold/35">
+                                <span class="text-goldLight font-medium"><i class="fa-solid fa-feather-pointed mr-2 text-goldBright"></i>1,000 Words Literature</span>
+                                <span class="font-mono font-extrabold text-goldBright">PKR 1,000</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-gold/35">
+                                <span class="text-goldLight font-medium"><i class="fa-solid fa-globe mr-2 text-goldBright"></i>Pro-Look Website</span>
+                                <span class="font-mono font-extrabold text-goldBright">PKR 2,000</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-goldBright/60">
+                                <span class="text-goldLight font-bold"><i class="fa-solid fa-robot mr-2 text-goldBright"></i>Smart Card + AI Bot</span>
+                                <span class="font-mono font-extrabold text-goldBright">PKR 3,000</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-goldLight">
+                            <span><i class="fa-solid fa-phone mr-1.5 text-goldBright"></i>0311369730</span>
+                            <span class="truncate"><i class="fa-solid fa-envelope mr-1.5 text-goldBright"></i>ibapublicschool71@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. INTERACTIVE DELIVERABLES SHOWCASE WITH EMBEDDED MOCKUPS          -->
+    <!-- =================================================================== -->
+    <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gold/30">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <span class="text-xs font-mono uppercase tracking-[0.22em] text-goldBright font-bold block mb-2">
+                    Studio Portfolio & Transparent Pricing
+                </span>
+                <h2 class="section-heading font-display font-extrabold text-goldLight">
+                    Executive Deliverables & <span class="gold-foil">Live Visual Previews</span>
+                </h2>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="filterServices('all', this)" class="filter-btn active px-4 py-2 rounded-xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-extrabold text-xs transition-all">
+                    All Services
+                </button>
+                <button type="button" onclick="filterServices('branding', this)" class="filter-btn px-4 py-2 rounded-xl bg-obsidianCard hover:bg-obsidianElevated border border-gold/50 text-goldLight font-semibold text-xs transition-all">
+                    Branding & Print
+                </button>
+                <button type="button" onclick="filterServices('web', this)" class="filter-btn px-4 py-2 rounded-xl bg-obsidianCard hover:bg-obsidianElevated border border-gold/50 text-goldLight font-semibold text-xs transition-all">
+                    YouTube & Web
+                </button>
+                <button type="button" onclick="filterServices('writing', this)" class="filter-btn px-4 py-2 rounded-xl bg-obsidianCard hover:bg-obsidianElevated border border-gold/50 text-goldLight font-semibold text-xs transition-all">
+                    Writing & Code
+                </button>
+            </div>
+        </div>
+
+        <!-- Deliverables Grid -->
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- CARD 1: Brand Identity & Logos (PKR 500) -->
+            <article data-category="branding" class="service-item studio-card rounded-3xl bg-obsidianCard border border-gold/40 overflow-hidden flex flex-col justify-between">
+                <div>
+                    <!-- Embedded Two-Color Architectural Brand Identity Mockup -->
+                    <div class="p-4 bg-obsidian border-b border-gold/30">
+                        <div class="rounded-2xl bg-obsidianCard border border-gold/50 p-4" style="background-image: linear-gradient(to right, rgba(251,191,36,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(251,191,36,0.12) 1px, transparent 1px); background-size: 16px 16px;">
+                            <div class="flex items-center justify-between text-[10px] font-mono font-bold text-goldLight mb-2">
+                                <span>GRID 1:1.618</span>
+                                <span>CLEAR-SPACE SPEC</span>
+                            </div>
+                            <!-- Iconic Golden-Arch Monogram Mark -->
+                            <div class="h-28 flex items-center justify-center">
+                                <div class="w-24 h-24 rounded-full border border-dashed border-goldLight/70 flex items-center justify-center bg-obsidian/75">
+                                    <svg class="w-16 h-16 drop-shadow-[0_4px_16px_rgba(251,191,36,0.55)]" viewBox="0 0 100 80" fill="none">
+                                        <path d="M12 72C12 24 38 10 50 54C62 10 88 24 88 72" stroke="url(#goldArchGrad)" stroke-width="13" stroke-linecap="round"/>
+                                        <defs>
+                                            <linearGradient id="goldArchGrad" x1="12" y1="10" x2="88" y2="72" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#FDE68A"/>
+                                                <stop offset="0.5" stop-color="#FBBF24"/>
+                                                <stop offset="1" stop-color="#D97706"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+                            <!-- Two-Color Swatches Footer -->
+                            <div class="flex items-center justify-between pt-2 border-t border-gold/35 text-[10px] font-mono">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-sm bg-obsidian border border-goldLight"></span>
+                                    <span class="text-goldLight">#09090B</span>
+                                    <span class="w-3 h-3 rounded-sm bg-goldBright ml-1"></span>
+                                    <span class="text-goldBright font-bold">#FBBF24</span>
+                                </div>
+                                <span class="text-goldLight font-bold">PRO LOGO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[10px] font-mono font-bold text-goldBright uppercase">
+                                Brand Identity
+                            </span>
+                            <span class="font-display font-extrabold text-lg text-goldBright">PKR 500</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-goldLight mb-2">
+                            Professional Logos
+                        </h3>
+                        <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed mb-4">
+                            Iconic, timeless brand marks engineered with golden-ratio geometry—built to command instant authority on storefronts, apps, and packaging.
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-goldLight">
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>2 Original Concepts + 4K Transparent PNG</li>
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>Clear-Space Guidelines & Color Lockups</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="px-6 pb-6">
+                    <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah!%20I%20want%20to%20order%20a%20Professional%20Logo%20(PKR%20500)." target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-obsidianElevated hover:bg-goldBright hover:text-obsidian border border-gold/55 text-xs font-bold text-goldLight transition-all flex items-center justify-center gap-2">
+                        <span>Order Logo — PKR 500</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- CARD 2: High-CTR YouTube Thumbnails (PKR 400) -->
+            <article data-category="web" class="service-item studio-card rounded-3xl bg-obsidianCard border border-gold/40 overflow-hidden flex flex-col justify-between">
+                <div>
+                    <!-- Realistic 16:9 YouTube Player Frame Mockup -->
+                    <div class="p-4 bg-obsidian border-b border-gold/30">
+                        <div class="rounded-2xl overflow-hidden border border-gold/50 bg-obsidianCard shadow-lg">
+                            <div class="aspect-video relative bg-gradient-to-br from-obsidianElevated via-obsidian to-goldDeep/35 p-3.5 flex items-center justify-between overflow-hidden">
+                                <!-- Left Viral 3D Headline -->
+                                <div class="z-10 max-w-[62%]">
+                                    <span class="inline-block px-1.5 py-0.5 rounded bg-goldBright text-obsidian font-mono font-extrabold text-[9px] uppercase mb-1">
+                                        VIRAL CASE STUDY
+                                    </span>
+                                    <div class="font-display font-extrabold text-sm sm:text-base leading-[1.08] text-goldLight">
+                                        HOW I BUILT THIS IN <span class="text-goldBright underline">10 MINS!</span>
+                                    </div>
+                                    <div class="mt-2 flex items-center gap-1 text-goldBright text-[10px] font-mono font-bold">
+                                        <i class="fa-solid fa-arrow-trend-up"></i>
+                                        <span>+98% CTR BOOST</span>
+                                    </div>
+                                </div>
+                                <!-- Right Studio Rim-Lit Creator Avatar -->
+                                <div class="z-10 relative flex items-end justify-center w-20 h-24 rounded-xl bg-obsidian border border-goldBright shadow-[0_0_20px_rgba(251,191,36,0.35)] overflow-hidden">
+                                    <svg class="w-16 h-20" viewBox="0 0 64 80" fill="none">
+                                        <circle cx="32" cy="24" r="13" fill="#FDE68A"/>
+                                        <path d="M10 76C10 54 20 44 32 44C44 44 54 54 54 76H10Z" fill="#F59E0B"/>
+                                        <rect x="21" y="20" width="9" height="4" rx="1" fill="#09090B"/>
+                                        <rect x="34" y="20" width="9" height="4" rx="1" fill="#09090B"/>
+                                    </svg>
+                                </div>
+                                <!-- Timestamp Badge -->
+                                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-obsidian border border-gold/50 text-[9px] font-mono font-bold text-goldLight">
+                                    4K • 12:48
+                                </span>
+                                <!-- YouTube Scrubber Progress Bar -->
+                                <div class="absolute bottom-0 left-0 right-0 h-1 bg-obsidianElevated">
+                                    <div class="w-3/4 h-full bg-goldBright"></div>
+                                </div>
+                            </div>
+                            <div class="px-3 py-2 bg-obsidianCard flex items-center justify-between text-[10px] font-mono text-goldLight">
+                                <span class="font-bold truncate">1.2M Views • 98% CTR Boost</span>
+                                <span class="text-goldBright">1920×1080</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[10px] font-mono font-bold text-goldBright uppercase">
+                                Creator Growth
+                            </span>
+                            <span class="font-display font-extrabold text-lg text-goldBright">PKR 400</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-goldLight mb-2">
+                            Viral Thumbnails
+                        </h3>
+                        <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed mb-4">
+                            Scroll-stopping 4K thumbnails engineered with studio rim-lighting, expressive focal hierarchy, and high-contrast typography that triples click-through rates.
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-goldLight">
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>16:9 Full HD & 4K Crisp Export</li>
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>Same-Day 24-Hour Express Delivery</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="px-6 pb-6">
+                    <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah!%20I%20want%20to%20order%20Viral%20Thumbnails%20(PKR%20400)." target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-obsidianElevated hover:bg-goldBright hover:text-obsidian border border-gold/55 text-xs font-bold text-goldLight transition-all flex items-center justify-center gap-2">
+                        <span>Order Thumbnail — PKR 400</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- CARD 3: Pro-Look Websites (PKR 2,000) -->
+            <article data-category="web" class="service-item studio-card rounded-3xl bg-obsidianCard border border-gold/40 overflow-hidden flex flex-col justify-between">
+                <div>
+                    <!-- Browser Window Mockup -->
+                    <div class="p-4 bg-obsidian border-b border-gold/30">
+                        <div class="rounded-2xl overflow-hidden border border-gold/50 bg-obsidianCard">
+                            <div class="px-3 py-2 bg-obsidianElevated border-b border-gold/35 flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-goldLight"></span>
+                                    <span class="w-2 h-2 rounded-full bg-goldBright"></span>
+                                    <span class="w-2 h-2 rounded-full bg-goldDeep"></span>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded bg-obsidian text-[9px] font-mono text-goldLight border border-gold/40">
+                                    novaluxe.studio
+                                </span>
+                                <i class="fa-solid fa-lock text-[9px] text-goldBright"></i>
+                            </div>
+                            <div class="p-3.5 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-extrabold text-xs text-goldLight tracking-wider">NOVA LUXE</span>
+                                    <span class="px-2 py-0.5 rounded bg-goldBright text-obsidian font-extrabold text-[9px]">SHOP NOW</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-gradient-to-r from-obsidianElevated to-goldDeep/30 border border-gold/45 flex items-center justify-between">
+                                    <div>
+                                        <div class="font-display font-bold text-xs text-goldLight">Executive Collection</div>
+                                        <div class="text-[10px] text-goldLight/80">Responsive UI • Fast Checkout</div>
+                                    </div>
+                                    <div class="w-9 h-9 rounded-lg bg-obsidian border border-goldBright flex items-center justify-center text-goldBright text-xs">
+                                        <i class="fa-solid fa-crown"></i>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 text-[9px] font-mono">
+                                    <div class="p-1.5 rounded bg-obsidianElevated border border-gold/35 text-goldLight text-center">99/100 Speed</div>
+                                    <div class="p-1.5 rounded bg-obsidianElevated border border-gold/35 text-goldBright text-center">Mobile First</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[10px] font-mono font-bold text-goldBright uppercase">
+                                Web Development
+                            </span>
+                            <span class="font-display font-extrabold text-lg text-goldBright">PKR 2,000</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-goldLight mb-2">
+                            Pro-Look Websites
+                        </h3>
+                        <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed mb-4">
+                            Luxury, conversion-focused websites built with Lovable, HTML5, Tailwind CSS & JavaScript—complete with scroll polish and WhatsApp lead capture.
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-goldLight">
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>100% Mobile, Tablet & Desktop Responsive</li>
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>Clean, Editable Source Code Included</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="px-6 pb-6">
+                    <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah!%20I%20want%20to%20order%20a%20Pro-Look%20Website%20(PKR%202,000)." target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-obsidianElevated hover:bg-goldBright hover:text-obsidian border border-gold/55 text-xs font-bold text-goldLight transition-all flex items-center justify-center gap-2">
+                        <span>Order Website — PKR 2,000</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- CARD 4: Flyers & Event Posters (PKR 500) -->
+            <article data-category="branding" class="service-item studio-card rounded-3xl bg-obsidianCard border border-gold/40 overflow-hidden flex flex-col justify-between">
+                <div>
+                    <!-- Promotional Poster Layout Mockup -->
+                    <div class="p-4 bg-obsidian border-b border-gold/30">
+                        <div class="rounded-2xl bg-obsidianCard border border-gold/45 p-4 flex items-center justify-between gap-3">
+                            <div class="w-24 h-32 rounded-xl bg-gradient-to-b from-obsidianElevated via-obsidian to-goldDeep/35 border border-goldBright p-2.5 flex flex-col justify-between shrink-0 shadow-md">
+                                <span class="text-[8px] font-mono font-bold text-goldBright uppercase">GRAND LAUNCH</span>
+                                <div>
+                                    <div class="font-display font-extrabold text-xs text-goldLight leading-tight">VIP SUMMIT 2026</div>
+                                    <div class="h-0.5 w-8 bg-goldBright my-1"></div>
+                                    <div class="text-[8px] text-goldLight/85">LIMITED PASSES</div>
+                                </div>
+                                <span class="px-1.5 py-0.5 rounded bg-goldBright text-obsidian font-extrabold text-[8px] text-center">SCAN QR</span>
+                            </div>
+                            <div class="space-y-2 text-xs">
+                                <span class="px-2 py-0.5 rounded bg-obsidianElevated border border-gold/45 text-[9px] font-mono text-goldBright">300 DPI + QR CTA</span>
+                                <div class="font-display font-bold text-sm text-goldLight">High-Impact Flyers & Event Posters</div>
+                                <p class="text-[11px] text-goldLight/85 leading-snug">
+                                    Print-ready 300 DPI PDFs + Instagram & WhatsApp status formats.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[10px] font-mono font-bold text-goldBright uppercase">
+                                Print & Social Ads
+                            </span>
+                            <span class="font-display font-extrabold text-lg text-goldBright">PKR 500</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-goldLight mb-2">
+                            Flyers & Event Posters
+                        </h3>
+                        <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed mb-4">
+                            Bold promotional flyers, business posters, and campaign creatives designed in Canva Pro & AI to turn local and online viewers into paying customers.
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-goldLight">
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>300 DPI Print-Ready PDF + Social PNG</li>
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>QR Code & Contact CTA Integration</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="px-6 pb-6">
+                    <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah!%20I%20want%20to%20order%20a%20Flyer%2FPoster%20(PKR%20500)." target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-obsidianElevated hover:bg-goldBright hover:text-obsidian border border-gold/55 text-xs font-bold text-goldLight transition-all flex items-center justify-center gap-2">
+                        <span>Order Flyer / Poster — PKR 500</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- CARD 5: Literature & Copywriting — 1,000 Words = PKR 1,000 -->
+            <article data-category="writing" class="service-item studio-card rounded-3xl bg-obsidianCard border border-gold/40 overflow-hidden flex flex-col justify-between">
+                <div>
+                    <!-- Editorial Manuscript Spread Mockup -->
+                    <div class="p-4 bg-obsidian border-b border-gold/30">
+                        <div class="rounded-2xl bg-obsidianCard border border-gold/50 p-4">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="px-2 py-0.5 rounded bg-goldBright text-obsidian font-mono font-extrabold text-[9px]">
+                                    1,000 WORDS • PKR 1,000
+                                </span>
+                                <span class="text-[10px] font-mono text-goldLight">DOCX + PDF</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidianElevated border border-gold/35 space-y-1.5">
+                                <div class="font-display font-bold text-xs text-goldLight">Executive Brand Manifesto & Literature</div>
+                                <div class="h-1.5 w-full rounded bg-goldLight/65"></div>
+                                <div class="h-1.5 w-11/12 rounded bg-goldBright/55"></div>
+                                <div class="h-1.5 w-4/5 rounded bg-gold/45"></div>
+                                <div class="pt-1 flex items-center justify-between text-[9px] font-mono text-goldBright">
+                                    <span>• SEO & Persuasive Tone</span>
+                                    <span>• Zero Plagiarism</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[10px] font-mono font-bold text-goldBright uppercase">
+                                Literature & Copy
+                            </span>
+                            <span class="font-display font-extrabold text-lg text-goldBright">PKR 1,000</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-goldLight mb-2">
+                            Literature & Copywriting (1,000 Words)
+                        </h3>
+                        <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed mb-4">
+                            Authoritative articles, company profiles, academic/creative literature, and high-converting sales copy engineered with ChatGPT & Gemini at <strong class="text-goldBright">1,000 Words = PKR 1,000</strong>.
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-goldLight">
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>1,000 Polished Words for PKR 1,000</li>
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>Formatted Word (.docx) & Executive PDF</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="px-6 pb-6">
+                    <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah!%20I%20want%20to%20order%201,000%20Words%20Literature%20(PKR%201,000)." target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-obsidianElevated hover:bg-goldBright hover:text-obsidian border border-gold/55 text-xs font-bold text-goldLight transition-all flex items-center justify-center gap-2">
+                        <span>Order 1,000 Words — PKR 1,000</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- CARD 6: Custom Coding — HTML, JS & Python -->
+            <article data-category="writing" class="service-item studio-card rounded-3xl bg-obsidianCard border border-gold/40 overflow-hidden flex flex-col justify-between">
+                <div>
+                    <!-- VS Code Terminal Mockup -->
+                    <div class="p-4 bg-obsidian border-b border-gold/30">
+                        <div class="rounded-2xl overflow-hidden border border-gold/50 bg-obsidianCard font-mono">
+                            <div class="px-3 py-1.5 bg-obsidianElevated border-b border-gold/35 flex items-center justify-between text-[9px] text-goldLight">
+                                <span class="text-goldBright font-bold"><i class="fa-solid fa-code mr-1"></i>automation.py</span>
+                                <span>HTML • JS • PYTHON</span>
+                            </div>
+                            <div class="p-3 text-[10px] leading-relaxed space-y-1">
+                                <div><span class="text-goldBright font-bold">def</span> <span class="text-goldLight">build_ai_solution</span>(client):</div>
+                                <div class="pl-3 text-goldLight/90">stack = [<span class="text-goldBright">"HTML"</span>, <span class="text-goldBright">"JS"</span>, <span class="text-goldBright">"Python"</span>]</div>
+                                <div class="pl-3"><span class="text-goldBright font-bold">return</span> <span class="text-goldLight">f"Deployed for {client}"</span></div>
+                                <div class="mt-2 pt-1.5 border-t border-gold/30 text-[9px] text-goldBright flex items-center justify-between font-bold">
+                                    <span>✓ BUILD SUCCESSFUL (0.14s)</span>
+                                    <span>CLEAN CODE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[10px] font-mono font-bold text-goldBright uppercase">
+                                Software & Scripts
+                            </span>
+                            <span class="font-display font-extrabold text-lg text-goldBright">Custom Quote</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-goldLight mb-2">
+                            Custom Coding — HTML, JS & Python
+                        </h3>
+                        <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed mb-4">
+                            Need any custom code? From interactive JavaScript calculators and HTML web apps to Python automation scripts and AI integrations—delivered clean and documented.
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-goldLight">
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>HTML5, Modern JavaScript & Python Scripts</li>
+                            <li><i class="fa-solid fa-check text-goldBright mr-2"></i>Well-Commented & Ready to Run</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="px-6 pb-6">
+                    <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah!%20I%20need%20Custom%20Coding%20(HTML%2FJS%2FPython)." target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-obsidianElevated hover:bg-goldBright hover:text-obsidian border border-gold/55 text-xs font-bold text-goldLight transition-all flex items-center justify-center gap-2">
+                        <span>Request Custom Code</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. INTERACTIVE SMART DIGITAL BUSINESS CARD SHOWCASE (PKR 3,000)     -->
+    <!-- =================================================================== -->
+    <section id="digital-card" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gold/30">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Sales & Value Copy (6 Cols) -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidianCard border border-gold/55 text-[11px] font-mono font-bold text-goldBright uppercase tracking-wider">
+                    <i class="fa-solid fa-id-card-clip"></i>
+                    <span>Signature Flagship Product • PKR 3,000</span>
+                </div>
+
+                <h2 class="section-heading font-display font-extrabold text-goldLight">
+                    Smart Digital Business Card + <span class="gold-foil">Built-In AI Concierge Bot</span>
+                </h2>
+
+                <p class="text-sm sm:text-base text-goldLight/90 leading-relaxed">
+                    Replace outdated paper cards with a luxury interactive digital card that carries your name, one-tap WhatsApp/Call/Email actions, instant <strong class="text-goldBright">.vcf Contact Save</strong>, scannable QR code, and an <strong class="text-goldBright">embedded 24/7 AI Bot</strong> that answers every client question automatically.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="p-4 rounded-2xl bg-obsidianCard border border-gold/40">
+                        <i class="fa-solid fa-robot text-goldBright text-lg mb-2"></i>
+                        <h3 class="font-display font-bold text-sm text-goldLight">Trained AI Assistant</h3>
+                        <p class="text-xs text-goldLight/80 mt-1">Answers pricing, service, and booking FAQs directly on your card.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-obsidianCard border border-gold/40">
+                        <i class="fa-solid fa-address-book text-goldBright text-lg mb-2"></i>
+                        <h3 class="font-display font-bold text-sm text-goldLight">One-Tap vCard (.vcf)</h3>
+                        <p class="text-xs text-goldLight/80 mt-1">Saves your phone, email & business directly into client contacts.</p>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                    <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah!%20I%20want%20to%20order%20my%20Smart%20Digital%20Business%20Card%20%2B%20AI%20Bot%20(PKR%203,000)." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-display font-extrabold text-sm hover:shadow-[0_0_28px_rgba(251,191,36,0.5)] transition-all flex items-center gap-2">
+                        <span>Get Your Smart Card — PKR 3,000</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <button type="button" onclick="downloadVCard()" class="px-5 py-3.5 rounded-2xl bg-obsidianCard hover:bg-obsidianElevated border border-gold/55 text-xs font-bold text-goldLight transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-download text-goldBright"></i>
+                        <span>Download Contact (.vcf)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Interactive 3-Tab Smart Digital Card Preview (6 Cols) -->
+            <div class="lg:col-span-6">
+                <div class="gold-beam-border">
+                    <div class="rounded-[1.4rem] bg-obsidianCard overflow-hidden">
+                        <!-- 3 Interactive Switcher Tabs -->
+                        <div class="grid grid-cols-3 border-b border-gold/40 bg-obsidian p-1.5 gap-1.5">
+                            <button type="button" onclick="switchCardTab('front', this)" class="card-tab-btn active py-2.5 px-3 rounded-xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-display font-extrabold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-id-card"></i>
+                                <span>Card Front</span>
+                            </button>
+                            <button type="button" onclick="switchCardTab('bot', this)" class="card-tab-btn py-2.5 px-3 rounded-xl bg-obsidianElevated hover:bg-obsidianCard text-goldLight font-display font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-robot text-goldBright"></i>
+                                <span>Ask AI Bot</span>
+                            </button>
+                            <button type="button" onclick="switchCardTab('qr', this)" class="card-tab-btn py-2.5 px-3 rounded-xl bg-obsidianElevated hover:bg-obsidianCard text-goldLight font-display font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-qrcode text-goldBright"></i>
+                                <span>QR & Share</span>
+                            </button>
+                        </div>
+
+                        <!-- TAB 1: CARD FRONT -->
+                        <div id="card-panel-front" class="p-6 sm:p-8 space-y-6 bg-obsidianCard">
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-goldDeep via-gold to-goldLight p-[2px]">
+                                        <div class="w-full h-full rounded-[14px] bg-obsidian flex items-center justify-center">
+                                            <span class="font-display font-extrabold text-xl gold-foil">AS</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-goldBright animate-pulse"></span>
+                                            <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-goldBright">Live Executive Card</span>
+                                        </div>
+                                        <h3 class="font-display font-extrabold text-2xl text-goldLight">Abdullah <span class="gold-foil">Samejo</span></h3>
+                                        <p class="text-xs text-goldLight/85">Creative Director & AI Solutions Architect</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-obsidianElevated border border-gold/50 text-[10px] font-mono font-bold text-goldBright">
+                                    NFC + QR
+                                </span>
+                            </div>
+
+                            <!-- Direct Contact Details -->
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian border border-gold/40">
+                                    <a href="tel:0311369730" class="flex items-center gap-2.5 text-xs font-mono font-bold text-goldLight hover:text-goldBright">
+                                        <i class="fa-solid fa-phone text-goldBright"></i>
+                                        <span>0311369730</span>
+                                    </a>
+                                    <div class="flex items-center gap-2">
+                                        <a href="https://wa.me/92311369730" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-goldBright text-obsidian text-[11px] font-extrabold hover:bg-goldLight transition-colors">
+                                            WhatsApp
+                                        </a>
+                                        <button type="button" onclick="copyText('0311369730', 'Phone Number')" class="text-goldLight hover:text-goldBright text-xs p-1" title="Copy Number">
+                                            <i class="fa-regular fa-copy"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian border border-gold/40">
+                                    <a href="mailto:ibapublicschool71@gmail.com" class="flex items-center gap-2.5 text-xs font-medium text-goldLight hover:text-goldBright truncate">
+                                        <i class="fa-solid fa-envelope text-goldBright shrink-0"></i>
+                                        <span class="truncate">ibapublicschool71@gmail.com</span>
+                                    </a>
+                                    <button type="button" onclick="copyText('ibapublicschool71@gmail.com', 'Email Address')" class="text-goldLight hover:text-goldBright text-xs shrink-0 ml-2 p-1" title="Copy Email">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Card Bottom Actions -->
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <button type="button" onclick="downloadVCard()" class="py-3 px-4 rounded-xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-display font-extrabold text-xs hover:shadow-[0_0_20px_rgba(251,191,36,0.45)] transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-user-plus"></i>
+                                    <span>Save Contact (.vcf)</span>
+                                </button>
+                                <button type="button" onclick="switchCardTab('bot', document.querySelectorAll('.card-tab-btn')[1])" class="py-3 px-4 rounded-xl bg-obsidianElevated hover:bg-obsidian border border-gold/55 text-goldLight font-display font-bold text-xs transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-comments text-goldBright"></i>
+                                    <span>Chat With Card AI</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: EMBEDDED LIVE AI BOT INSIDE THE CARD -->
+                        <div id="card-panel-bot" class="hidden p-5 sm:p-6 bg-obsidian space-y-3.5">
+                            <div class="flex items-center justify-between pb-2.5 border-b border-gold/35">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-goldBright animate-pulse"></span>
+                                    <span class="font-display font-bold text-xs text-goldLight">Embedded Card AI Assistant</span>
+                                </div>
+                                <span class="text-[10px] font-mono text-goldBright font-bold">24/7 INSTANT Q&A</span>
+                            </div>
+
+                            <div id="inline-card-chat" class="h-52 overflow-y-auto space-y-3 pr-1">
+                                <div class="p-3 rounded-2xl rounded-tl-sm bg-obsidianCard border border-gold/40 text-xs text-goldLight leading-relaxed">
+                                    <strong class="text-goldBright">Card AI:</strong> Hi! Ask me anything about Abdullah Samejo's rates—like <em>"How much for 1,000 words?"</em>, <em>"Website price?"</em>, or <em>"Combo bundles"</em>.
+                                </div>
+                            </div>
+
+                            <!-- Quick Prompts -->
+                            <div class="flex gap-1.5 overflow-x-auto pb-1">
+                                <button type="button" onclick="sendInlineCardBot('What is the price of 1,000 words literature?')" class="shrink-0 px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[11px] text-goldLight hover:bg-goldBright hover:text-obsidian font-semibold transition-colors">
+                                    1,000 Words Rate?
+                                </button>
+                                <button type="button" onclick="sendInlineCardBot('Tell me about Combo Bundles')" class="shrink-0 px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[11px] text-goldLight hover:bg-goldBright hover:text-obsidian font-semibold transition-colors">
+                                    Combo Bundles?
+                                </button>
+                                <button type="button" onclick="sendInlineCardBot('How do I order a Digital Card?')" class="shrink-0 px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[11px] text-goldLight hover:bg-goldBright hover:text-obsidian font-semibold transition-colors">
+                                    Order Card?
+                                </button>
+                            </div>
+
+                            <form id="inline-card-form" class="flex gap-2">
+                                <input type="text" id="inline-card-input" placeholder="Ask this digital card a question..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidianCard border border-gold/45 text-xs text-goldLight placeholder-goldLight/50 focus:outline-none focus:border-goldBright">
+                                <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-bold text-xs">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- TAB 3: QR & SHARE -->
+                        <div id="card-panel-qr" class="hidden p-6 sm:p-8 text-center bg-obsidian space-y-4">
+                            <div class="w-40 h-40 mx-auto rounded-2xl bg-obsidianCard p-3 border-2 border-goldBright shadow-[0_0_25px_rgba(251,191,36,0.3)]">
+                                <svg class="w-full h-full" viewBox="0 0 100 100" fill="#FDE68A">
+                                    <rect x="6" y="6" width="28" height="28" rx="5" fill="none" stroke="#FDE68A" stroke-width="5.5"/>
+                                    <rect x="14" y="14" width="12" height="12" rx="2"/>
+                                    <rect x="66" y="6" width="28" height="28" rx="5" fill="none" stroke="#FDE68A" stroke-width="5.5"/>
+                                    <rect x="74" y="14" width="12" height="12" rx="2"/>
+                                    <rect x="6" y="66" width="28" height="28" rx="5" fill="none" stroke="#FDE68A" stroke-width="5.5"/>
+                                    <rect x="14" y="74" width="12" height="12" rx="2"/>
+                                    <rect x="42" y="10" width="8" height="8" rx="1.5"/>
+                                    <rect x="54" y="14" width="6" height="14" rx="1.5"/>
+                                    <rect x="42" y="42" width="16" height="16" rx="3" fill="#FBBF24"/>
+                                    <rect x="10" y="44" width="16" height="7" rx="1.5"/>
+                                    <rect x="66" y="44" width="18" height="7" rx="1.5"/>
+                                    <rect x="44" y="66" width="10" height="18" rx="1.5"/>
+                                    <rect x="62" y="68" width="22" height="10" rx="1.5"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs text-goldLight/90">
+                                Scan with any smartphone camera to open <strong class="text-goldBright">Abdullah Samejo's</strong> card instantly.
+                            </p>
+                            <div class="flex justify-center gap-2.5">
+                                <button type="button" onclick="copyText(window.location.href, 'Digital Card Link')" class="px-4 py-2.5 rounded-xl bg-obsidianElevated hover:bg-obsidianCard border border-gold/50 text-xs font-bold text-goldLight">
+                                    <i class="fa-solid fa-link mr-1.5 text-goldBright"></i>Copy Card Link
+                                </button>
+                                <button type="button" onclick="downloadVCard()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian text-xs font-extrabold">
+                                    <i class="fa-solid fa-download mr-1.5"></i>Save .vcf
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. EXPANDED COMBO BUNDLES SHOWCASE (PKR 5,000 & PKR 10,000)         -->
+    <!-- =================================================================== -->
+    <section id="bundles" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gold/30">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-mono uppercase tracking-[0.22em] text-goldBright font-bold block mb-2">
+                Maximum Value All-In-One Packs
+            </span>
+            <h2 class="section-heading font-display font-extrabold text-goldLight mb-4">
+                Executive <span class="gold-foil">Combo Bundles</span>
+            </h2>
+            <p class="text-sm sm:text-base text-goldLight/85">
+                Launch or scale your entire digital presence in one unified package—saving up to 35% compared to individual orders.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            <!-- BUNDLE 1: Creator & Business Launch Pack — PKR 5,000 -->
+            <div class="studio-card rounded-3xl bg-obsidianCard border border-gold/45 p-7 sm:p-9 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <span class="px-3 py-1 rounded-full bg-obsidianElevated border border-gold/50 text-xs font-mono font-bold text-goldBright uppercase">
+                            Starter Launch Pack
+                        </span>
+                        <div class="text-right">
+                            <span class="text-xs text-goldLight/65 line-through block">Value PKR 6,700</span>
+                            <span class="font-display font-extrabold text-3xl text-goldBright">PKR 5,000</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display font-extrabold text-2xl text-goldLight mb-2.5">
+                        Creator & Business Launch Pack
+                    </h3>
+                    <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed mb-6">
+                        Everything a new brand, YouTuber, or local business needs to launch online with an executive identity, persuasive copy, and print collateral.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-2.5 mb-6">
+                        <div class="p-3 rounded-xl bg-obsidian border border-gold/35 flex items-center gap-2.5">
+                            <i class="fa-solid fa-crown text-goldBright"></i>
+                            <span class="text-xs font-semibold text-goldLight">1 Pro Logo</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-obsidian border border-gold/35 flex items-center gap-2.5">
+                            <i class="fa-solid fa-play text-goldBright"></i>
+                            <span class="text-xs font-semibold text-goldLight">3 Viral Thumbnails</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-obsidian border border-gold/35 flex items-center gap-2.5">
+                            <i class="fa-solid fa-image text-goldBright"></i>
+                            <span class="text-xs font-semibold text-goldLight">1 Promotional Flyer</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-obsidian border border-gold/35 flex items-center gap-2.5">
+                            <i class="fa-solid fa-feather-pointed text-goldBright"></i>
+                            <span class="text-xs font-semibold text-goldLight">1,000 Words Literature</span>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-goldLight mb-8">
+                        <li><i class="fa-solid fa-circle-check text-goldBright mr-2.5"></i>1 Pro Logo + 3 Viral Thumbnails + 1 Promotional Flyer</li>
+                        <li><i class="fa-solid fa-circle-check text-goldBright mr-2.5"></i>1,000 Words Literature & Brand Copywriting included</li>
+                        <li><i class="fa-solid fa-circle-check text-goldBright mr-2.5"></i>Complete Source Files & 4K Exports delivered in 48 hours</li>
+                    </ul>
+                </div>
+
+                <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah!%20I%20want%20to%20order%20the%20Creator%20%26%20Business%20Launch%20Pack%20(PKR%205,000)." target="_blank" rel="noopener noreferrer" class="w-full py-4 rounded-2xl bg-obsidianElevated hover:bg-goldBright hover:text-obsidian border border-gold/60 font-display font-extrabold text-sm text-goldLight transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Order Launch Pack — PKR 5,000</span>
+                </a>
+            </div>
+
+            <!-- BUNDLE 2: Complete Brand Empire Bundle — PKR 10,000 (MOST POPULAR) -->
+            <div class="gold-beam-border">
+                <div class="rounded-[1.4rem] bg-obsidianCard p-7 sm:p-9 h-full flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian text-xs font-mono font-extrabold uppercase tracking-wider">
+                                ★ MOST POPULAR
+                            </span>
+                            <div class="text-right">
+                                <span class="text-xs text-goldLight/65 line-through block">Value PKR 14,500+</span>
+                                <span class="font-display font-extrabold text-3xl gold-foil">PKR 10,000</span>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display font-extrabold text-2xl text-goldLight mb-2.5">
+                            Complete Brand Empire Bundle
+                        </h3>
+                        <p class="text-xs sm:text-sm text-goldLight/90 leading-relaxed mb-6">
+                            Our flagship full-agency transformation: Pro Logo, 5 Viral Thumbnails, Pro-Look Website, Smart Digital Card with AI Bot, 1,000 Words Copywriting, and Priority 24h Delivery.
+                        </p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-6">
+                            <div class="p-3 rounded-xl bg-obsidian border border-gold/45 flex items-center gap-2">
+                                <i class="fa-solid fa-crown text-goldBright"></i>
+                                <span class="text-xs font-semibold text-goldLight">Pro Logo</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian border border-gold/45 flex items-center gap-2">
+                                <i class="fa-solid fa-play text-goldBright"></i>
+                                <span class="text-xs font-semibold text-goldLight">5 Thumbnails</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian border border-gold/45 flex items-center gap-2">
+                                <i class="fa-solid fa-globe text-goldBright"></i>
+                                <span class="text-xs font-semibold text-goldLight">Pro Website</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian border border-gold/45 flex items-center gap-2">
+                                <i class="fa-solid fa-robot text-goldBright"></i>
+                                <span class="text-xs font-semibold text-goldLight">Card + AI Bot</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian border border-gold/45 flex items-center gap-2">
+                                <i class="fa-solid fa-feather-pointed text-goldBright"></i>
+                                <span class="text-xs font-semibold text-goldLight">1,000 Words</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian border border-gold/45 flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-goldBright"></i>
+                                <span class="text-xs font-semibold text-goldLight">24h Priority</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-goldLight mb-8">
+                            <li><i class="fa-solid fa-circle-check text-goldBright mr-2.5"></i>Includes PKR 3,000 Smart Digital Card with trained AI Concierge Bot</li>
+                            <li><i class="fa-solid fa-circle-check text-goldBright mr-2.5"></i>Pro-Look Website + 1,000 Words of conversion copywriting</li>
+                            <li><i class="fa-solid fa-circle-check text-goldBright mr-2.5"></i>Priority 24h VIP Delivery + full commercial source files</li>
+                        </ul>
+                    </div>
+
+                    <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah!%20I%20want%20to%20order%20the%20Complete%20Brand%20Empire%20Bundle%20(PKR%2010,000)." target="_blank" rel="noopener noreferrer" class="w-full py-4 rounded-2xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-display font-extrabold text-sm hover:shadow-[0_0_30px_rgba(251,191,36,0.55)] transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Order Brand Empire Bundle — PKR 10,000</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. PROVEN CLIENT IMPACT & CASE STUDIES                              -->
+    <!-- =================================================================== -->
+    <section id="results" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gold/30">
+        <div class="mb-12">
+            <span class="text-xs font-mono uppercase tracking-[0.22em] text-goldBright font-bold block mb-2">
+                Measurable Studio Outcomes
+            </span>
+            <h2 class="section-heading font-display font-extrabold text-goldLight">
+                Proven Client Results & <span class="gold-foil">Case Studies</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-7 rounded-3xl bg-obsidianCard border border-gold/40">
+                <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-4">
+                    <span>YOUTUBE CREATOR CHANNEL</span>
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+                <div class="font-display font-extrabold text-3xl sm:text-4xl text-goldLight mb-2">
+                    3.4% <span class="text-goldBright">→ 11.8%</span>
+                </div>
+                <div class="text-xs font-mono uppercase tracking-wider text-goldBright font-bold mb-3">
+                    Click-Through Rate (CTR)
+                </div>
+                <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed">
+                    Redesigned 12 video thumbnails with studio rim-lighting and high-contrast focal hooks, driving a 3.4× increase in organic impressions-to-views.
+                </p>
+            </div>
+
+            <div class="p-7 rounded-3xl bg-obsidianCard border border-gold/40">
+                <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-4">
+                    <span>SMART DIGITAL CARD + AI</span>
+                    <i class="fa-solid fa-address-card"></i>
+                </div>
+                <div class="font-display font-extrabold text-3xl sm:text-4xl text-goldLight mb-2">
+                    18% <span class="text-goldBright">→ 84%</span>
+                </div>
+                <div class="text-xs font-mono uppercase tracking-wider text-goldBright font-bold mb-3">
+                    vCard Save & Lead Rate
+                </div>
+                <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed">
+                    Replaced paper business cards with our interactive QR + vCard digital card and embedded AI FAQ bot, capturing 4.6× more qualified WhatsApp leads.
+                </p>
+            </div>
+
+            <div class="p-7 rounded-3xl bg-obsidianCard border border-gold/40">
+                <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-4">
+                    <span>PRO-LOOK STOREFRONT UI</span>
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div class="font-display font-extrabold text-3xl sm:text-4xl gold-foil mb-2">
+                    +184%
+                </div>
+                <div class="text-xs font-mono uppercase tracking-wider text-goldBright font-bold mb-3">
+                    Storefront Conversion Lift
+                </div>
+                <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed">
+                    Built a fast, mobile-first luxury landing page with persuasive 1,000-word sales copy and one-tap WhatsApp order routing in 48 hours.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. 4-STEP STUDIO EXECUTION WORKFLOW                                 -->
+    <!-- =================================================================== -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gold/30">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-mono uppercase tracking-[0.22em] text-goldBright font-bold block mb-2">
+                Seamless Execution
+            </span>
+            <h2 class="section-heading font-display font-extrabold text-goldLight">
+                4-Step Studio <span class="gold-foil">Execution Workflow</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-3xl bg-obsidianCard border border-gold/40">
+                <span class="font-mono font-extrabold text-3xl text-goldBright block mb-3">01</span>
+                <h3 class="font-display font-bold text-lg text-goldLight mb-2">Strategy & Brief</h3>
+                <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed">
+                    Message your idea on WhatsApp (<span class="text-goldBright font-mono font-bold">0311369730</span>) or pick your package. We define goals, style, and exact deliverables in minutes.
+                </p>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-obsidianCard border border-gold/40">
+                <span class="font-mono font-extrabold text-3xl text-goldBright block mb-3">02</span>
+                <h3 class="font-display font-bold text-lg text-goldLight mb-2">AI + Design Engineering</h3>
+                <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed">
+                    We combine ChatGPT, Gemini, Lovable, Canva & clean HTML/JS/Python code to engineer your visual assets, copy, or web system.
+                </p>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-obsidianCard border border-gold/40">
+                <span class="font-mono font-extrabold text-3xl text-goldBright block mb-3">03</span>
+                <h3 class="font-display font-bold text-lg text-goldLight mb-2">Precision Polish</h3>
+                <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed">
+                    Review live previews of your logo, thumbnail, website, or digital card. We fine-tune every pixel and word until you are thrilled.
+                </p>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-obsidianCard border border-gold/40">
+                <span class="font-mono font-extrabold text-3xl text-goldBright block mb-3">04</span>
+                <h3 class="font-display font-bold text-lg text-goldLight mb-2">Master File Delivery</h3>
+                <p class="text-xs sm:text-sm text-goldLight/85 leading-relaxed">
+                    Receive high-resolution 4K exports, DOCX/PDF documents, or complete runnable code files with 100% commercial rights.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. INTERACTIVE LIVE QUANTITY & BUNDLE COST ESTIMATOR                -->
+    <!-- =================================================================== -->
+    <section id="estimator" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gold/30">
+        <div class="mb-12">
+            <span class="text-xs font-mono uppercase tracking-[0.22em] text-goldBright font-bold block mb-2">
+                Instant Custom Quote Builder
+            </span>
+            <h2 class="section-heading font-display font-extrabold text-goldLight">
+                Interactive Live <span class="gold-foil">Cost Estimator</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Item Steppers (7 Cols) -->
+            <div id="estimator-items" class="lg:col-span-7 space-y-3"></div>
+
+            <!-- Right Live Summary Card (5 Cols) -->
+            <div class="lg:col-span-5 sticky top-24">
+                <div class="gold-beam-border">
+                    <div class="rounded-[1.4rem] bg-obsidianCard p-6 sm:p-8 space-y-6">
+                        <div class="flex items-center justify-between border-b border-gold/35 pb-4">
+                            <div>
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-goldBright font-bold block">Live Quote Summary</span>
+                                <h3 class="font-display font-extrabold text-xl text-goldLight">Your Custom Package</h3>
+                            </div>
+                            <button type="button" onclick="resetEstimator()" class="text-xs font-mono text-goldBright hover:underline">
+                                Reset
+                            </button>
+                        </div>
+
+                        <div id="estimator-breakdown" class="space-y-2.5 text-xs text-goldLight min-h-[110px]">
+                            <p class="text-goldLight/70 italic">Use the + and - buttons to add deliverables to your custom quote...</p>
+                        </div>
+
+                        <div class="pt-4 border-t border-gold/40 flex items-baseline justify-between">
+                            <span class="text-xs font-mono uppercase tracking-wider text-goldLight">Estimated Total</span>
+                            <span id="estimator-total" class="font-display font-extrabold text-3xl gold-foil">PKR 0</span>
+                        </div>
+
+                        <button type="button" onclick="sendQuoteWhatsApp()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-display font-extrabold text-sm hover:shadow-[0_0_28px_rgba(251,191,36,0.5)] transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Send Exact Quote on WhatsApp (0311369730)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. VERIFIED CLIENT REVIEWS & EXPANDABLE STUDIO FAQ ACCORDION        -->
+    <!-- =================================================================== -->
+    <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gold/30">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Left Column: Verified Client Reviews (5 Cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-[0.22em] text-goldBright font-bold block mb-2">
+                        Client Endorsements
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-goldLight">
+                        Verified Client <span class="gold-foil">Reviews</span>
+                    </h2>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-obsidianCard border border-gold/40 space-y-3">
+                    <div class="text-goldBright text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm text-goldLight/90 leading-relaxed">
+                        "Abdullah built our entire storefront website and logo for a fraction of agency prices. The black and gold aesthetic looks like a million-dollar brand."
+                    </p>
+                    <div class="text-xs font-mono text-goldBright font-bold">
+                        — Kamran R., E-Commerce Founder
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-obsidianCard border border-gold/40 space-y-3">
+                    <div class="text-goldBright text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm text-goldLight/90 leading-relaxed">
+                        "His PKR 400 thumbnails doubled our channel CTR in one week, and the 1,000-word article was crisp, researched, and delivered the very next day."
+                    </p>
+                    <div class="text-xs font-mono text-goldBright font-bold">
+                        — Sara M., Tech Content Creator
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Expandable FAQ Accordion (7 Cols) -->
+            <div class="lg:col-span-7 space-y-4">
+                <div class="mb-4">
+                    <span class="text-xs font-mono uppercase tracking-[0.22em] text-goldBright font-bold block mb-2">
+                        Questions & Answers
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-goldLight">
+                        Studio <span class="gold-foil">FAQ</span>
+                    </h2>
+                </div>
+
+                <div class="space-y-3" id="faq-list">
+                    <div class="rounded-2xl bg-obsidianCard border border-gold/40 overflow-hidden">
+                        <button type="button" onclick="toggleFAQ(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-goldLight hover:text-goldBright transition-colors">
+                            <span>What is the exact turnaround time for logos, thumbnails, and websites?</span>
+                            <i class="fa-solid fa-plus text-goldBright transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-body hidden px-6 pb-5 text-xs sm:text-sm text-goldLight/85 leading-relaxed border-t border-gold/25 pt-3">
+                            Thumbnails (PKR 400), Logos (PKR 500), Flyers (PKR 500), 1,000-Word Literature (PKR 1,000), and Smart Digital Cards (PKR 3,000) are delivered within <strong class="text-goldBright">24 to 48 hours</strong>. Complete Pro-Look Websites (PKR 2,000) and Brand Empire Bundles take <strong class="text-goldBright">2 to 4 days</strong>.
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-obsidianCard border border-gold/40 overflow-hidden">
+                        <button type="button" onclick="toggleFAQ(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-goldLight hover:text-goldBright transition-colors">
+                            <span>How does the 1,000 Words = PKR 1,000 literature service work?</span>
+                            <i class="fa-solid fa-plus text-goldBright transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-body hidden px-6 pb-5 text-xs sm:text-sm text-goldLight/85 leading-relaxed border-t border-gold/25 pt-3">
+                            You share your topic, brand profile, script, or research requirements. Using ChatGPT, Gemini, and manual editorial refinement, we deliver <strong class="text-goldBright">1,000 well-structured, plagiarism-free words for PKR 1,000</strong> in both Microsoft Word (.docx) and formatted PDF formats.
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-obsidianCard border border-gold/40 overflow-hidden">
+                        <button type="button" onclick="toggleFAQ(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-goldLight hover:text-goldBright transition-colors">
+                            <span>How does the AI Bot work on the Smart Digital Business Card (PKR 3,000)?</span>
+                            <i class="fa-solid fa-plus text-goldBright transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-body hidden px-6 pb-5 text-xs sm:text-sm text-goldLight/85 leading-relaxed border-t border-gold/25 pt-3">
+                            Your Smart Digital Card includes an embedded AI Concierge trained on your specific business services, pricing, hours, and contact info. When clients scan your QR code or open your card link, they can chat with your AI bot 24/7, save your <strong class="text-goldBright">.vcf contact</strong>, or message you directly on WhatsApp.
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-obsidianCard border border-gold/40 overflow-hidden">
+                        <button type="button" onclick="toggleFAQ(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-goldLight hover:text-goldBright transition-colors">
+                            <span>Do I get full source files and custom coding in HTML, JS, or Python?</span>
+                            <i class="fa-solid fa-plus text-goldBright transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-body hidden px-6 pb-5 text-xs sm:text-sm text-goldLight/85 leading-relaxed border-t border-gold/25 pt-3">
+                            Yes! Every website, Python script, JavaScript tool, or graphic design comes with <strong class="text-goldBright">100% source ownership</strong>, clean commented code, and full commercial usage rights.
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-obsidianCard border border-gold/40 overflow-hidden">
+                        <button type="button" onclick="toggleFAQ(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-goldLight hover:text-goldBright transition-colors">
+                            <span>How do I place an order and make payment?</span>
+                            <i class="fa-solid fa-plus text-goldBright transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-body hidden px-6 pb-5 text-xs sm:text-sm text-goldLight/85 leading-relaxed border-t border-gold/25 pt-3">
+                            Simply click any WhatsApp button or message <strong class="text-goldBright font-mono">0311369730</strong> (or email <strong class="text-goldBright">ibapublicschool71@gmail.com</strong>). We accept JazzCash, EasyPaisa, and Bank Transfer with easy milestone confirmation.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 10. DIRECT CONTACT & PROJECT INQUIRY FOOTER                         -->
+    <!-- =================================================================== -->
+    <footer id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gold/35">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-14">
+            <!-- Left Direct Contact Info (6 Cols) -->
+            <div class="lg:col-span-6 space-y-6">
+                <span class="text-xs font-mono uppercase tracking-[0.22em] text-goldBright font-bold block">
+                    Start Your Project Today
+                </span>
+                <h2 class="section-heading font-display font-extrabold text-goldLight">
+                    Connect With <span class="gold-foil">Abdullah Samejo</span>
+                </h2>
+                <p class="text-sm text-goldLight/85 leading-relaxed max-w-xl">
+                    Ready for a high-converting website, iconic logo, viral thumbnail, 1,000-word copywriting, custom Python/JS code, or an AI-powered Smart Digital Card? Reach out directly:
+                </p>
+
+                <div class="space-y-3 max-w-lg">
+                    <div class="p-4 rounded-2xl bg-obsidianCard border border-gold/45 flex items-center justify-between gap-3">
+                        <a href="https://wa.me/92311369730?text=Assalam-o-Alaikum%20Abdullah%20Samejo!" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 text-sm font-mono font-bold text-goldLight hover:text-goldBright transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-obsidianElevated border border-gold/50 flex items-center justify-center text-goldBright">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-goldBright block uppercase">Phone & WhatsApp</span>
+                                <span>0311369730</span>
+                            </div>
+                        </a>
+                        <div class="flex items-center gap-2">
+                            <a href="tel:0311369730" class="px-3 py-1.5 rounded-xl bg-obsidianElevated border border-gold/45 text-xs font-bold text-goldLight hover:bg-goldBright hover:text-obsidian transition-colors">
+                                Call
+                            </a>
+                            <button type="button" onclick="copyText('0311369730', 'Phone Number')" class="p-2 rounded-xl bg-obsidianElevated border border-gold/45 text-goldLight hover:text-goldBright text-xs" title="Copy Phone">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-obsidianCard border border-gold/45 flex items-center justify-between gap-3">
+                        <a href="mailto:ibapublicschool71@gmail.com?subject=Project%20Inquiry%20-%20Abdullah%20Samejo%20Studio" class="flex items-center gap-3.5 text-xs sm:text-sm font-medium text-goldLight hover:text-goldBright transition-colors min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-obsidianElevated border border-gold/50 flex items-center justify-center text-goldBright shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-mono text-goldBright block uppercase">Official Studio Email</span>
+                                <span class="truncate block">ibapublicschool71@gmail.com</span>
+                            </div>
+                        </a>
+                        <button type="button" onclick="copyText('ibapublicschool71@gmail.com', 'Email Address')" class="p-2 rounded-xl bg-obsidianElevated border border-gold/45 text-goldLight hover:text-goldBright text-xs shrink-0" title="Copy Email">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Quick Inquiry Form (6 Cols) -->
+            <div class="lg:col-span-6">
+                <form id="footer-inquiry-form" class="p-6 sm:p-8 rounded-3xl bg-obsidianCard border border-gold/45 space-y-4">
+                    <h3 class="font-display font-bold text-xl text-goldLight">Quick Project Brief</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[11px] font-mono uppercase text-goldBright font-bold block mb-1.5">Your Name</label>
+                            <input type="text" id="inq-name" required placeholder="e.g. Ahmed Raza" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/45 text-xs sm:text-sm text-goldLight placeholder-goldLight/45 focus:outline-none focus:border-goldBright">
+                        </div>
+                        <div>
+                            <label class="text-[11px] font-mono uppercase text-goldBright font-bold block mb-1.5">Select Service</label>
+                            <select id="inq-service" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/45 text-xs sm:text-sm text-goldLight focus:outline-none focus:border-goldBright">
+                                <option value="Smart Digital Card + AI Bot (PKR 3,000)">Smart Digital Card + AI Bot (PKR 3,000)</option>
+                                <option value="Pro-Look Website (PKR 2,000)">Pro-Look Website (PKR 2,000)</option>
+                                <option value="Professional Logo (PKR 500)">Professional Logo (PKR 500)</option>
+                                <option value="Viral Thumbnails (PKR 400)">Viral Thumbnails (PKR 400)</option>
+                                <option value="1,000 Words Literature (PKR 1,000)">1,000 Words Literature (PKR 1,000)</option>
+                                <option value="Starter Launch Pack (PKR 5,000)">Starter Launch Pack (PKR 5,000)</option>
+                                <option value="Complete Brand Empire Bundle (PKR 10,000)">Complete Brand Empire Bundle (PKR 10,000)</option>
+                                <option value="Custom Coding (HTML / JS / Python)">Custom Coding (HTML / JS / Python)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-mono uppercase text-goldBright font-bold block mb-1.5">Project Details</label>
+                        <textarea id="inq-details" rows="3" required placeholder="Tell Abdullah about your brand, website, script, or literature topic..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/45 text-xs sm:text-sm text-goldLight placeholder-goldLight/45 focus:outline-none focus:border-goldBright"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-display font-extrabold text-sm hover:shadow-[0_0_26px_rgba(251,191,36,0.5)] transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Send Brief Directly via WhatsApp</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bottom Copyright Strip -->
+        <div class="pt-8 border-t border-gold/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-goldLight/85">
+            <div>
+                © 2026 <strong class="text-goldLight">Abdullah <span class="gold-foil">Samejo</span></strong> — Creative & AI Studio. All Rights Reserved.
+            </div>
+            <div class="font-mono text-[11px] text-goldBright font-bold">
+                ChatGPT • Gemini • Lovable • Canva • HTML • JS • Python
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- 11. FLOATING BOTTOM-RIGHT "ASK STUDIO AI" CONCIERGE DRAWER          -->
+    <!-- =================================================================== -->
+    <div class="fixed bottom-5 right-5 z-50">
+        <button type="button" id="ai-drawer-trigger" onclick="toggleAIDrawer()" class="px-4 py-3.5 rounded-2xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-display font-extrabold text-xs sm:text-sm shadow-[0_10px_35px_rgba(251,191,36,0.45)] hover:scale-105 transition-all flex items-center gap-2.5">
+            <i class="fa-solid fa-robot text-base"></i>
+            <span>Ask Studio AI</span>
+        </button>
+
+        <div id="ai-drawer-panel" class="hidden fixed bottom-20 right-4 sm:right-5 w-[calc(100vw-2rem)] sm:w-[390px] rounded-3xl bg-obsidianCard border border-goldBright shadow-[0_25px_80px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col">
+            <div class="px-5 py-4 bg-obsidian border-b border-gold/40 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold to-goldLight flex items-center justify-center text-obsidian">
+                        <i class="fa-solid fa-robot text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-sm text-goldLight">Studio AI Concierge</div>
+                        <div class="text-[10px] font-mono text-goldBright flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-goldBright animate-pulse"></span>
+                            <span>Abdullah Samejo Assistant</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleAIDrawer(false)" aria-label="Close AI Drawer" class="w-8 h-8 rounded-xl bg-obsidianElevated border border-gold/40 text-goldLight hover:text-goldBright flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="drawer-chat-feed" class="h-72 overflow-y-auto p-4 space-y-3 text-xs">
+                <div class="p-3.5 rounded-2xl rounded-tl-sm bg-obsidian border border-gold/40 text-goldLight leading-relaxed">
+                    <strong class="text-goldBright block mb-1">Assalam-o-Alaikum!</strong>
+                    Ask me about <strong class="text-goldBright">Abdullah Samejo's</strong> pricing (Logos PKR 500, Thumbnails PKR 400, 1,000 Words PKR 1,000, Websites PKR 2,000, Digital Card + AI Bot PKR 3,000, Bundles PKR 5K/10K) or custom code!
+                </div>
+            </div>
+
+            <div class="px-4 py-2 bg-obsidian border-t border-gold/30 flex gap-1.5 overflow-x-auto">
+                <button type="button" onclick="sendDrawerAI('Full PKR Price List')" class="shrink-0 px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[11px] text-goldLight hover:bg-goldBright hover:text-obsidian font-semibold">
+                    Price List
+                </button>
+                <button type="button" onclick="sendDrawerAI('1,000 Words Literature Rate')" class="shrink-0 px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[11px] text-goldLight hover:bg-goldBright hover:text-obsidian font-semibold">
+                    1,000 Words
+                </button>
+                <button type="button" onclick="sendDrawerAI('Digital Card + AI Bot')" class="shrink-0 px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[11px] text-goldLight hover:bg-goldBright hover:text-obsidian font-semibold">
+                    Digital Card
+                </button>
+                <button type="button" onclick="sendDrawerAI('Combo Bundles')" class="shrink-0 px-2.5 py-1 rounded-lg bg-obsidianElevated border border-gold/45 text-[11px] text-goldLight hover:bg-goldBright hover:text-obsidian font-semibold">
+                    Bundles
+                </button>
+            </div>
+
+            <form id="drawer-ai-form" class="p-3.5 bg-obsidian border-t border-gold/40 flex gap-2">
+                <input type="text" id="drawer-ai-input" placeholder="Ask any question..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidianCard border border-gold/45 text-xs text-goldLight placeholder-goldLight/50 focus:outline-none focus:border-goldBright">
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-bold text-xs">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- INTERACTIVE JAVASCRIPT ENGINE                                       -->
+    <!-- =================================================================== -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        }
+
+        // 2. Toast Notification System (Zero alert() calls)
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-3 rounded-xl bg-obsidianCard border border-goldBright text-goldLight text-xs font-bold shadow-2xl flex items-center gap-2 transition-all duration-300';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-goldBright"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // 3. Clipboard Copy Helper using execCommand('copy')
+        function copyText(text, label) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} copied: ${text}`);
+            } catch (e) {
+                showToast(`Copy failed — please select manually`);
+            }
+            document.body.removeChild(temp);
+        }
+
+        // 4. One-Click .vcf vCard Download
+        function downloadVCard() {
+            const vcard = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Samejo;Abdullah;;;',
+                'FN:Abdullah Samejo — Creative & AI Studio',
+                'ORG:Abdullah Samejo Studio',
+                'TITLE:Creative Director & AI Solutions Architect',
+                'TEL;TYPE=CELL,VOICE:+92311369730',
+                'EMAIL;TYPE=INTERNET:ibapublicschool71@gmail.com',
+                'NOTE:Logos PKR 500 | Thumbnails PKR 400 | 1000 Words PKR 1000 | Websites PKR 2000 | Smart Digital Card + AI Bot PKR 3000',
+                'END:VCARD'
+            ].join('\n');
+
+            const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Abdullah_Samejo_Studio.vcf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Abdullah Samejo contact (.vcf) downloaded!');
+        }
+
+        // 5. Filterable Deliverables Showcase
+        function filterServices(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.className = 'filter-btn px-4 py-2 rounded-xl bg-obsidianCard hover:bg-obsidianElevated border border-gold/50 text-goldLight font-semibold text-xs transition-all';
+            });
+            btn.className = 'filter-btn active px-4 py-2 rounded-xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-extrabold text-xs transition-all';
+
+            document.querySelectorAll('.service-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // 6. 3-Tab Smart Digital Card Switcher
+        function switchCardTab(tabName, btnEl) {
+            document.querySelectorAll('.card-tab-btn').forEach(b => {
+                b.className = 'card-tab-btn py-2.5 px-3 rounded-xl bg-obsidianElevated hover:bg-obsidianCard text-goldLight font-display font-bold text-xs transition-all flex items-center justify-center gap-1.5';
+            });
+            if (btnEl) {
+                btnEl.className = 'card-tab-btn active py-2.5 px-3 rounded-xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-display font-extrabold text-xs transition-all flex items-center justify-center gap-1.5';
+            }
+
+            ['front', 'bot', 'qr'].forEach(panel => {
+                document.getElementById(`card-panel-${panel}`).classList.toggle('hidden', panel !== tabName);
+            });
+        }
+
+        // 7. Interactive Live Cost Estimator
+        const estimatorCatalog = [
+            { id: 'thumb', name: 'High-CTR YouTube / Social Thumbnail', price: 400, qty: 0 },
+            { id: 'logo', name: 'Brand Identity & Pro Logo', price: 500, qty: 0 },
+            { id: 'flyer', name: 'Promotional Flyer / Event Poster', price: 500, qty: 0 },
+            { id: 'literature', name: '1,000-Word Literature Pack', price: 1000, qty: 0 },
+            { id: 'website', name: 'Pro-Look Website', price: 2000, qty: 0 },
+            { id: 'digitalcard', name: 'Smart Digital Business Card + AI Bot', price: 3000, qty: 0 },
+            { id: 'bundle5k', name: 'Creator & Business Launch Pack', price: 5000, qty: 0 },
+            { id: 'bundle10k', name: 'Complete Brand Empire Bundle', price: 10000, qty: 0 },
+        ];
+
+        function renderEstimator() {
+            const listEl = document.getElementById('estimator-items');
+            listEl.innerHTML = estimatorCatalog.map(item => `
+                <div class="p-4 rounded-2xl bg-obsidianCard border border-gold/40 flex items-center justify-between gap-4">
+                    <div>
+                        <div class="font-display font-bold text-sm text-goldLight">${item.name}</div>
+                        <div class="text-xs font-mono text-goldBright font-bold">PKR ${item.price.toLocaleString()} each</div>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="updateQty('${item.id}', -1)" class="w-8 h-8 rounded-xl bg-obsidianElevated hover:bg-obsidian border border-gold/50 text-goldLight font-bold text-sm flex items-center justify-center">-</button>
+                        <span class="w-6 text-center font-mono font-bold text-sm text-goldLight">${item.qty}</span>
+                        <button type="button" onclick="updateQty('${item.id}', 1)" class="w-8 h-8 rounded-xl bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-extrabold text-sm flex items-center justify-center">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const selected = estimatorCatalog.filter(i => i.qty > 0);
+            const breakdownEl = document.getElementById('estimator-breakdown');
+            const totalEl = document.getElementById('estimator-total');
+
+            if (selected.length === 0) {
+                breakdownEl.innerHTML = `<p class="text-goldLight/70 italic">Use the + and - buttons to add deliverables to your custom quote...</p>`;
+                totalEl.textContent = 'PKR 0';
+                return;
+            }
+
+            let total = 0;
+            breakdownEl.innerHTML = selected.map(i => {
+                const sub = i.price * i.qty;
+                total += sub;
+                return `
+                    <div class="flex items-center justify-between py-1 border-b border-gold/25">
+                        <span>${i.qty}× ${i.name}</span>
+                        <span class="font-mono font-bold text-goldBright">PKR ${sub.toLocaleString()}</span>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `PKR ${total.toLocaleString()}`;
+        }
+
+        function updateQty(id, delta) {
+            const item = estimatorCatalog.find(i => i.id === id);
+            if (!item) return;
+            item.qty = Math.max(0, item.qty + delta);
+            renderEstimator();
+        }
+
+        function resetEstimator() {
+            estimatorCatalog.forEach(i => i.qty = 0);
+            renderEstimator();
+            showToast('Cost estimator reset.');
+        }
+
+        function sendQuoteWhatsApp() {
+            const selected = estimatorCatalog.filter(i => i.qty > 0);
+            if (selected.length === 0) {
+                showToast('Please select at least 1 service using + first.');
+                return;
+            }
+            let total = 0;
+            const lines = selected.map(i => {
+                const sub = i.price * i.qty;
+                total += sub;
+                return `• ${i.qty}x ${i.name} = PKR ${sub.toLocaleString()}`;
+            });
+            const msg = `Assalam-o-Alaikum Abdullah Samejo! I generated a custom quote on your website:\n\n${lines.join('\n')}\n\nEstimated Total: PKR ${total.toLocaleString()}`;
+            window.open(`https://wa.me/92311369730?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // 8. Expandable FAQ Accordion
+        function toggleFAQ(btn) {
+            const body = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            const isHidden = body.classList.contains('hidden');
+            body.classList.toggle('hidden');
+            icon.classList.toggle('fa-plus', !isHidden);
+            icon.classList.toggle('fa-minus', isHidden);
+        }
+
+        // 9. Footer Quick Project Brief Form
+        document.getElementById('footer-inquiry-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('inq-name').value.trim();
+            const service = document.getElementById('inq-service').value;
+            const details = document.getElementById('inq-details').value.trim();
+            const msg = `Assalam-o-Alaikum Abdullah Samejo!\nName: ${name}\nService: ${service}\nDetails: ${details}`;
+            window.open(`https://wa.me/92311369730?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        });
+
+        // 10. Unified Studio AI Concierge Knowledge Engine
+        function generateStudioAIResponse(query) {
+            const q = query.toLowerCase();
+            if (q.includes('1000') || q.includes('1,000') || q.includes('word') || q.includes('literature') || q.includes('article') || q.includes('writing')) {
+                return `<strong class="text-goldBright">Literature & Copywriting:</strong> We deliver <strong>1,000 polished words for PKR 1,000</strong> in both Word (.docx) and PDF formats using ChatGPT, Gemini & expert editing.`;
+            }
+            if (q.includes('card') || q.includes('nfc') || q.includes('bot') || q.includes('3000') || q.includes('3,000')) {
+                return `<strong class="text-goldBright">Smart Digital Business Card + AI Bot (PKR 3,000):</strong> Includes your custom interactive card, one-tap .vcf Contact Save, QR code, and an embedded 24/7 AI bot trained on your business.`;
+            }
+            if (q.includes('bundle') || q.includes('combo') || q.includes('5000') || q.includes('5,000') || q.includes('10000') || q.includes('10,000')) {
+                return `<strong class="text-goldBright">Executive Combo Bundles:</strong><br>• <strong>Starter Launch Pack (PKR 5,000):</strong> 1 Logo + 3 Thumbnails + 1 Flyer + 1,000 Words.<br>• <strong>Brand Empire Bundle (PKR 10,000):</strong> Logo + 5 Thumbnails + Pro Website + Digital Card with AI Bot + 1,000 Words.`;
+            }
+            if (q.includes('web') || q.includes('site') || q.includes('2000') || q.includes('2,000')) {
+                return `<strong class="text-goldBright">Pro-Look Websites (PKR 2,000):</strong> Responsive, high-converting websites engineered with Lovable, HTML5, Tailwind CSS & JavaScript with clean source code included.`;
+            }
+            if (q.includes('logo') || q.includes('flyer') || q.includes('poster') || q.includes('500')) {
+                return `<strong class="text-goldBright">Logos & Flyers (PKR 500 each):</strong> Iconic brand logos (2 concepts + 4K transparent PNG) or 300 DPI print-ready flyers/posters with QR codes.`;
+            }
+            if (q.includes('thumb') || q.includes('youtube') || q.includes('400')) {
+                return `<strong class="text-goldBright">Viral YouTube Thumbnails (PKR 400):</strong> High-CTR 4K thumbnails delivered within 24 hours.`;
+            }
+            if (q.includes('code') || q.includes('python') || q.includes('html') || q.includes('javascript') || q.includes('js')) {
+                return `<strong class="text-goldBright">Custom Coding (HTML, JS & Python):</strong> We build web apps, calculators, automation scripts, and AI tools. Message <strong>0311369730</strong> with your specs!`;
+            }
+            if (q.includes('contact') || q.includes('whatsapp') || q.includes('phone') || q.includes('email') || q.includes('order')) {
+                return `<strong class="text-goldBright">Direct Contact:</strong><br>• WhatsApp/Phone: <strong>0311369730</strong><br>• Email: <strong>ibapublicschool71@gmail.com</strong>`;
+            }
+            return `<strong class="text-goldBright">Abdullah Samejo Studio Rates:</strong><br>• Viral Thumbnails: <strong>PKR 400</strong><br>• Logos & Flyers: <strong>PKR 500</strong><br>• 1,000 Words Literature: <strong>PKR 1,000</strong><br>• Pro-Look Website: <strong>PKR 2,000</strong><br>• Smart Digital Card + AI Bot: <strong>PKR 3,000</strong><br>• Combo Bundles: <strong>PKR 5,000 / PKR 10,000</strong>`;
+        }
+
+        // Inline Digital Card Bot Handlers
+        const inlineChat = document.getElementById('inline-card-chat');
+        function sendInlineCardBot(text) {
+            const safe = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            inlineChat.innerHTML += `
+                <div class="flex justify-end">
+                    <div class="px-3 py-2 rounded-2xl rounded-tr-sm bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-bold text-xs max-w-[85%]">${safe}</div>
+                </div>
+            `;
+            inlineChat.scrollTop = inlineChat.scrollHeight;
+
+            setTimeout(() => {
+                const reply = generateStudioAIResponse(text);
+                inlineChat.innerHTML += `
+                    <div class="p-3 rounded-2xl rounded-tl-sm bg-obsidianCard border border-gold/40 text-xs text-goldLight leading-relaxed">
+                        ${reply}
+                    </div>
+                `;
+                inlineChat.scrollTop = inlineChat.scrollHeight;
+            }, 300);
+        }
+
+        document.getElementById('inline-card-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const input = document.getElementById('inline-card-input');
+            const val = input.value.trim();
+            if (!val) return;
+            input.value = '';
+            sendInlineCardBot(val);
+        });
+
+        // Floating Studio AI Drawer Handlers
+        function toggleAIDrawer(forceState) {
+            const panel = document.getElementById('ai-drawer-panel');
+            if (typeof forceState === 'boolean') {
+                panel.classList.toggle('hidden', !forceState);
+            } else {
+                panel.classList.toggle('hidden');
+            }
+        }
+
+        const drawerFeed = document.getElementById('drawer-chat-feed');
+        function sendDrawerAI(text) {
+            const safe = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            drawerFeed.innerHTML += `
+                <div class="flex justify-end">
+                    <div class="px-3.5 py-2 rounded-2xl rounded-tr-sm bg-gradient-to-r from-gold via-goldBright to-goldLight text-obsidian font-bold text-xs max-w-[85%]">${safe}</div>
+                </div>
+            `;
+            drawerFeed.scrollTop = drawerFeed.scrollHeight;
+
+            setTimeout(() => {
+                const reply = generateStudioAIResponse(text);
+                const waUrl = `https://wa.me/92311369730?text=${encodeURIComponent('Assalam-o-Alaikum Abdullah! I inquired via Studio AI about: ' + text)}`;
+                drawerFeed.innerHTML += `
+                    <div class="p-3.5 rounded-2xl rounded-tl-sm bg-obsidian border border-gold/40 text-xs text-goldLight leading-relaxed space-y-2">
+                        <div>${reply}</div>
+                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-goldBright text-obsidian text-[11px] font-extrabold hover:bg-goldLight transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp (0311369730)
+                        </a>
+                    </div>
+                `;
+                drawerFeed.scrollTop = drawerFeed.scrollHeight;
+            }, 300);
+        }
+
+        document.getElementById('drawer-ai-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const input = document.getElementById('drawer-ai-input');
+            const val = input.value.trim();
+            if (!val) return;
+            input.value = '';
+            sendDrawerAI(val);
+        });
+
+        // Initialize Estimator on Load
+        window.addEventListener('DOMContentLoaded', renderEstimator);
+    </script>
+</body>
+</html>
